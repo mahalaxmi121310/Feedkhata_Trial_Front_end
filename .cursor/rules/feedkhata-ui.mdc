@@ -1,0 +1,17 @@
+---
+description: Feedkhata UI theme, widgets, forms, currency, accessibility
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# UI Rules
+
+- One central theme in `core/theme` (ColorScheme, TextTheme, spacing, radius). No hardcoded colors, font sizes, or magic numbers in widgets
+- Reusable widgets in `core/widgets`: AppCard, EmptyState, ErrorState, LoadingView, AmountText, PaymentModeChip, SectionHeader, ConfirmDialog, SearchField, PrimaryButton
+- List/data screens: loading, empty, error (+ retry), pull-to-refresh, pagination where API paginates
+- Forms: validate on submit, inline errors, correct keyboard types, dismiss keyboard on tap outside
+- Currency: Indian rupee with Indian grouping (e.g. Rs 1,25,000.00). Dates: `dd MMM yyyy`
+- Never compare doubles for equality — round money to 2 decimals before display/calculation
+- Destructive actions always confirm
+- Support dark mode and large text without overflow
+- All user-facing strings in `core/constants/app_strings.dart` (Marathi/Hindi later)

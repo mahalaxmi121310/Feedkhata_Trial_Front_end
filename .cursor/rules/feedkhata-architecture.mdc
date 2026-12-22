@@ -1,0 +1,27 @@
+---
+description: Feedkhata feature-first architecture and repository pattern
+alwaysApply: true
+---
+
+# Architecture
+
+```
+lib/
+  core/        (theme, constants, utils, network, errors, widgets, router)
+  features/<feature>/{data,domain,presentation}
+```
+
+Features: auth, dashboard, customers, suppliers, products, sales, purchases, payments, books, reports, settings
+
+## Layers
+
+presentation (screens, widgets, providers) → domain (models, repository interfaces) → data (API repos, DTOs)
+
+- Widgets never call Dio directly — use Riverpod providers → repositories
+- Every feature: abstract repository + `Api*Repository`
+- Providers always use the API. There is no mock data layer
+- Business logic lives in repositories, controllers, or use cases — never inside widgets
+
+## Feature workflow order
+
+model → repository interface → API repository → provider → screen

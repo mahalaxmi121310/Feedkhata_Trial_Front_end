@@ -1,0 +1,16 @@
+---
+description: Feedkhata code quality, mock data, and workflow conventions
+alwaysApply: true
+---
+
+# Code Quality & Workflow
+
+- Files under ~300 lines; split into small private widgets or separate files
+- Prefer `const` constructors; snake_case files, PascalCase classes, providers end with `Provider`
+- No `print` — use logger helper; no unused imports; no TODOs without a short explanation
+- Run `flutter analyze` after each task and fix all issues
+- Short comments only for non-obvious logic
+- Work in small steps; app must compile after each step
+- Do not rewrite or delete working code outside the current task
+- Do not add mock repositories or seed data. The app uses the live API
+- End of each task: summarize what changed and list files touched

@@ -1,0 +1,23 @@
+---
+description: Feedkhata project scope, stack, and source of truth
+alwaysApply: true
+---
+
+# Feedkhata Project
+
+Cattle Feed Shop Management app (Flutter). The **spec document** is the source of truth for business rules, models, and API contract. Never invent fields, endpoints, or rules that are not in the spec. If something is missing or unclear, ask before coding.
+
+## Scope
+
+- No real payment processing — only RECORD payment mode: `cash`, `upi`, `credit`
+- v1 is online-first; no offline sync yet
+- Single shop, single owner login
+
+## Stack
+
+- Flutter (latest stable), Dart null safety, Material 3
+- State: `flutter_riverpod` (Notifier / AsyncNotifier, no ChangeNotifier)
+- Navigation: `go_router` with StatefulShellRoute bottom navigation
+- Networking: `dio`
+- Models: immutable with `copyWith`, `fromJson`, `toJson` (freezed only if already set up)
+- Intl for currency/dates; charts via `fl_chart`

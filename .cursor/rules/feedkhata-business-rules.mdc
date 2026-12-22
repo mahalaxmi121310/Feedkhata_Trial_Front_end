@@ -1,0 +1,16 @@
+---
+description: Feedkhata critical business rules for sales, payments, FIFO
+alwaysApply: true
+---
+
+# Critical Business Rules
+
+- **FIFO**: Server is source of truth. Client must NOT implement FIFO. New Sale calls `POST /sales/preview` for batch split (e.g. "100 @ 100 + 20 @ 120"). Mock may simulate FIFO only to match response shape.
+- **Payments** (validate in UI; server is final):
+  - cash/upi: `paid <= total`; if `paid < total`, customer required (rest due)
+  - credit: `paid` must be 0 and customer required
+  - walk-in: only cash/upi and `paid == total`
+  - customer receive / supplier pay: cash/upi only; amount ≤ current due/payable
+- Sale editing not supported — only create and delete (void)
+- Purchase edit/delete only when server allows; show server error otherwise
+- Discount is an amount at sale level only

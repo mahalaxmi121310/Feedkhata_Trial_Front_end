@@ -1,0 +1,15 @@
+---
+description: Feedkhata Dio client, envelopes, errors, idempotency
+globs: lib/core/network/**/*.dart,lib/features/**/data/**/*.dart
+alwaysApply: false
+---
+
+# Networking
+
+- One Dio client in `core/network`: base URL from `AppConfig`, auth interceptor (Bearer, refresh on 401, retry once), logging in debug only
+- Envelopes per spec: `{success, data, meta}` and `{success:false, error:{code,message,details}}`
+- Map to typed `AppException` hierarchy (`NetworkException`, `UnauthorizedException`, `ValidationException`, `BusinessException` with code)
+- UI shows friendly messages by error code (`INSUFFICIENT_STOCK`, `BATCH_ALREADY_SOLD`, `CREDIT_REQUIRES_CUSTOMER`, `PAYMENT_EXCEEDS_DUE`, etc.)
+- POST sales/purchases/payments: `Idempotency-Key` header (UUID once per submit attempt, reuse on retry)
+- Disable Save while submit in progress
+- JSON keys are `snake_case` exactly as in the spec
